@@ -123,9 +123,7 @@ void main() async {
     }
 
     window.show();
-    if (!Platform.isLinux) {
-      window.focus();
-    }
+    window.focus();
 
     //  添加监听器 保存窗口大小
     windowState.window = window;
@@ -568,9 +566,7 @@ class _MyAppState extends State<MyApp> {
       window.restore();
     }
     window.show();
-    if (!Platform.isLinux) {
-      window.focus();
-    }
+    window.focus();
     if (wasHiddenOnLinux) {
       _scheduleLinuxSurfaceRefresh(window);
     }
