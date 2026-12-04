@@ -123,7 +123,9 @@ void main() async {
     }
 
     window.show();
-    window.focus();
+    if (!Platform.isLinux) {
+      window.focus();
+    }
 
     //  添加监听器 保存窗口大小
     windowState.window = window;
