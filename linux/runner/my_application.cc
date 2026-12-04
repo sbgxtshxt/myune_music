@@ -172,6 +172,19 @@ static void my_application_activate(GApplication* application) {
   }
 #endif
   gtk_window_set_title(window, "myune_music");
+  // 应用使用自绘标题栏。Wayland 下如果先带着 GTK 的 CSD 阴影映射、稍后再隐藏
+  // 标题栏，GTK 会在 map 之后再次 size-allocate；Flutter 3.50 的 subsurface
+  // 渲染器在启动期连续两次 resize 时会死锁（flutter/flutter#196663）。
+  // 这里从一开始就取消 CSD，让整个启动过程只发生一次 resize。
+  gboolean is_wayland = FALSE;
+#ifdef GDK_WINDOWING_WAYLAND
+  is_wayland =
+      GDK_IS_WAYLAND_DISPLAY(gtk_widget_get_display(GTK_WIDGET(window)));
+#endif
+  if (is_wayland) {
+    use_header_bar = FALSE;
+    gtk_window_set_decorated(window, FALSE);
+  }
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     // 应用始终使用自定义标题栏（TitleBarStyle.hidden），启动时不先显示原生
